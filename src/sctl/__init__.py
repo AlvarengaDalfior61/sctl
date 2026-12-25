@@ -4,6 +4,7 @@ import typer
 import yaml
 from typing import Annotated
 
+from mod import node, utils
 
 class Node:
     def __init__(self, ipv4_adress: str, mac_adress: str, ssh_key_file_name: str):
@@ -16,7 +17,7 @@ class Node:
         if not re.match("[0-9a-f]{2}([-:]?)[0-9a-f]{2}(\\1[0-9a-f]{2}){4}$", mac_adress.lower()):
             raise Exception("INVALID MAC ADDRESS")
 
-        self.ip = ipv4_adress
+        self.ip = ipv4_adressCallback
         self.mac = mac_adress
         self.ssh_file = "ssh_files/" + ssh_default_settings
 
@@ -31,8 +32,12 @@ app = typer.Typer(
     }
 )
 
-# description='Manages multiple computers through secure shell, does updates, one server at a time, in a way that guarantees availability, built for debian servers.',
-# Commands
+# Import modules
+app.add_typer(utils.app)
+app.add_typer(node.app)
+
+
+# Callback
 @app.callback()
 def callback(
     verbose: Annotated[bool, typer.Option("-v", "--verbose", help="Verbose output")] = False,
@@ -40,22 +45,7 @@ def callback(
     """Server Control."""
     state["verbose"] = verbose
 
-@app.command("echo")
-def echo(
-    text: list[str] = typer.Argument(None),
-    period: Annotated[bool, typer.Option("-p", "--period", help="Adds a period to the sentence")] = False
-    ):
-    """Echos your input"""
-    output = " ".join(text or [])
-    if state["dere"]:
-        output = "umgh,,, " + output + "... baka..."
-        if state["verbose"]:
-            print("__I'm not a dere... baka...__")
-    print(output + ('.' if (period and not output.endswith((".", "!", "?"))) else ''))
-
-@app.command("node")
-def node():
-    pass
 
 def main() -> None:
+    
     app()
