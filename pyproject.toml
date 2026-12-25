@@ -7,7 +7,10 @@ authors = [
     { name = "AlvarengaDalfior61", email = "alvarenga.dalfior@protonmail.com" }
 ]
 requires-python = ">=3.15"
-dependencies = []
+dependencies = [
+    "paramiko>=5.1.0",
+    "typer>=0.29.5"
+]
 
 [project.scripts]
 sctl = "sctl:main"
