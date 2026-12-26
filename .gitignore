@@ -5,6 +5,8 @@ build/
 dist/
 wheels/
 *.egg-info
+
+# Work-enviroment generated fi
 uv.lock
 .vscode
 
